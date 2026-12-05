@@ -1,0 +1,36 @@
+{
+  "name": "@hexlet/code",
+  "version": "1.0.0",
+  "description": "Генератор HTML-форм",
+  "homepage": "https://github.com/Aleksundraaa/react-urfu-project-81#readme",
+  "bugs": {
+    "url": "https://github.com/Aleksundraaa/react-urfu-project-81/issues"
+  },
+  "license": "ISC",
+  "author": "",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Aleksundraaa/react-urfu-project-81.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "lint": "oxlint . && oxfmt --check .",
+    "format": "oxfmt .",
+    "test": "vitest run",
+    "test-coverage": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "^5.1.2",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
