@@ -20,8 +20,8 @@
   "types": "dist/index.d.ts",
   "scripts": {
     "build": "tsc",
-    "lint": "oxlint . && oxfmt --check .",
-    "format": "oxfmt .",
+    "lint": "oxlint src __tests__ && oxfmt --check src __tests__ vitest.config.ts",
+    "format": "oxfmt src __tests__ vitest.config.ts",
     "test": "vitest run",
     "test-coverage": "vitest run --coverage"
   },
