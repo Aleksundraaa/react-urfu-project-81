@@ -1,6 +1,6 @@
 const SINGLE_TAGS = ["br", "hr", "img", "input", "meta", "link"];
 
-type Attributes = Record<string, string | number | boolean | undefined>;
+export type Attributes = Record<string, string | number | boolean | undefined>;
 
 export default class Tag {
   readonly name: string;

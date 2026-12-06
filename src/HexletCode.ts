@@ -1,4 +1,5 @@
 import FormBuilder from "./FormBuilder.js";
+import { renderNodes } from "./renderHtml.js";
 import Tag from "./Tag.js";
 
 type FormOptions = {
@@ -17,6 +18,6 @@ export default class HexletCode {
 
     callback(builder);
 
-    return new Tag("form", { action: url, method }, builder.render()).toString();
+    return new Tag("form", { action: url, method }, renderNodes(builder.nodes)).toString();
   }
 }

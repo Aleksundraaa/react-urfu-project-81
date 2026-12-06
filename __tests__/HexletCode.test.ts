@@ -68,4 +68,24 @@ describe("HexletCode.formFor", () => {
       }),
     ).toThrow("Field 'age' does not exist in the template.");
   });
+
+  it("добавляет кнопку отправки с текстом по умолчанию", () => {
+    const form = HexletCode.formFor(template, { method: "post" }, (f) => {
+      f.input("name");
+      f.input("job", { as: "textarea" });
+      f.submit();
+    });
+
+    expect(form).toBe(readFixture("form-with-submit.html"));
+  });
+
+  it("позволяет задать текст кнопки отправки", () => {
+    const form = HexletCode.formFor(template, { method: "post" }, (f) => {
+      f.input("name");
+      f.input("job", { as: "textarea" });
+      f.submit("Wow");
+    });
+
+    expect(form).toBe(readFixture("form-with-custom-submit.html"));
+  });
 });
