@@ -8,8 +8,11 @@ const renderNode = (node: FormNode): string => {
     return new Tag("input", { type: "submit", value: node.text }).toString();
   }
 
-  const label = new Tag("label", { for: node.name }, capitalize(node.name)).toString();
-
+  const label = new Tag(
+    "label",
+    { for: node.name, ...node.labelAttributes },
+    node.label ?? capitalize(node.name),
+  ).toString();
   const field =
     node.type === "textarea"
       ? new Tag("textarea", { cols: 20, rows: 40, name: node.name, ...node.attributes }, node.value)

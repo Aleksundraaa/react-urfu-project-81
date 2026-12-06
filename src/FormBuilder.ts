@@ -4,7 +4,9 @@ type Template = Record<string, unknown>;
 
 type InputOptions = {
   as?: string;
-  [attribute: string]: string | number | boolean | undefined;
+  label?: string;
+  labelHtml?: Attributes;
+  [attribute: string]: string | number | boolean | Attributes | undefined;
 };
 
 export type FieldNode = {
@@ -12,6 +14,8 @@ export type FieldNode = {
   name: string;
   value: string;
   attributes: Attributes;
+  label?: string | undefined;
+  labelAttributes: Attributes;
 };
 
 export type SubmitNode = {
@@ -35,13 +39,15 @@ export default class FormBuilder {
       throw new Error(`Field '${name}' does not exist in the template.`);
     }
 
-    const { as, ...attributes } = options;
+    const { as, label, labelHtml = {}, ...rest } = options;
 
     this.nodes.push({
       type: as === "textarea" ? "textarea" : "input",
       name,
       value: String(this.template[name]),
-      attributes,
+      attributes: rest as Attributes,
+      label,
+      labelAttributes: labelHtml,
     });
   }
 

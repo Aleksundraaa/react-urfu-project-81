@@ -12,9 +12,8 @@
     "type": "git",
     "url": "git+https://github.com/Aleksundraaa/react-urfu-project-81.git"
   },
-  "files": [
-    "dist", "src"
-  ],
+  "files": ["dist", "src"],
+  "type": "module",
   "main": "src/index.ts",
   "types": "src/index.ts",
   "scripts": {

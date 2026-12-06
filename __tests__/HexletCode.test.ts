@@ -11,19 +11,19 @@ describe("HexletCode.formFor", () => {
   it("создаёт пустую форму с action по умолчанию", () => {
     const form = HexletCode.formFor(template, {}, () => {});
 
-    expect(form).toBe('<form action="#" method="post"></form>');
+    expect(form).toBe('<form method="post" action="#"></form>');
   });
 
   it("использует url из параметров как action", () => {
     const form = HexletCode.formFor(template, { url: "/users" }, () => {});
 
-    expect(form).toBe('<form action="/users" method="post"></form>');
+    expect(form).toBe('<form method="post" action="/users"></form>');
   });
 
   it("использует method из параметров", () => {
     const form = HexletCode.formFor(template, { method: "get" }, () => {});
 
-    expect(form).toBe('<form action="#" method="get"></form>');
+    expect(form).toBe('<form method="get" action="#"></form>');
   });
 
   it("создаёт поля input и textarea", () => {
@@ -87,5 +87,15 @@ describe("HexletCode.formFor", () => {
     });
 
     expect(form).toBe(readFixture("form-with-custom-submit.html"));
+  });
+
+  it("поддерживает текст и атрибуты лейбла", () => {
+    const form = HexletCode.formFor(template, {}, (f) => {
+      f.input("name", { label: "User", labelHtml: { class: "form-label", id: "name-label" } });
+    });
+
+    expect(form).toBe(
+      '<form method="post" action="#"><label for="name" class="form-label" id="name-label">User</label><input name="name" type="text" value="rob"></form>',
+    );
   });
 });

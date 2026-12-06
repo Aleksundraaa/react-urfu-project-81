@@ -18,6 +18,6 @@ export default class HexletCode {
 
     callback(builder);
 
-    return new Tag("form", { action: url, method }, renderNodes(builder.nodes)).toString();
+    return new Tag("form", { method, action: url }, renderNodes(builder.nodes)).toString();
   }
 }

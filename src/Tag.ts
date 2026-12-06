@@ -7,9 +7,9 @@ export default class Tag {
 
   readonly attributes: Attributes;
 
-  readonly body: string | undefined;
+  readonly body: string;
 
-  constructor(name: string, attributes: Attributes = {}, body?: string) {
+  constructor(name: string, attributes: Attributes = {}, body = "") {
     this.name = name;
     this.attributes = attributes;
     this.body = body;
@@ -34,6 +34,6 @@ export default class Tag {
       return `<${this.name}${attrs}>`;
     }
 
-    return `<${this.name}${attrs}>${this.body ?? ""}</${this.name}>`;
+    return `<${this.name}${attrs}>${this.body}</${this.name}>`;
   }
 }
