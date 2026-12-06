@@ -36,3 +36,27 @@ cd react-urfu-project-81
 ## О Хекслете
 
 [Хекслет](https://ru.hexlet.io/) — школа программирования: авторские программы обучения с практикой, поддержкой наставников и реальными проектами, которые остаются в резюме. Этот репозиторий — один из таких проектов.
+
+# Генератор форм
+
+Библиотека для генерации HTML-форм по объекту с данными.
+
+## Использование
+
+```typescript
+import HexletCode from "@hexlet/code";
+
+const template = { name: "rob", job: "hexlet", gender: "m" };
+
+const form = HexletCode.formFor(template, { method: "post", url: "/users" }, (f) => {
+  f.input("name");
+  f.input("job", { as: "textarea" });
+});
+
+console.log(form);
+// <form action="/users" method="post"><input name="name" type="text" value="rob"><textarea cols="20" rows="40" name="job">hexlet</textarea></form>
+```
+
+- `f.input(name, options)` создаёт поле по данным объекта; `as: "textarea"` делает многострочное поле;
+- остальные опции становятся атрибутами тега (`class`, `rows`, `cols` и т. д.);
+- если поля нет в объекте, выбрасывается ошибка `Field '...' does not exist in the template.`

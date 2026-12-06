@@ -1,6 +1,10 @@
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import HexletCode from "../src/index.js";
 
+const readFixture = (name: string): string =>
+  readFileSync(fileURLToPath(new URL(`../__fixtures__/${name}`, import.meta.url)), "utf-8").trim();
 const template = { name: "rob", job: "hexlet", gender: "m" };
 
 describe("HexletCode.formFor", () => {
@@ -20,5 +24,48 @@ describe("HexletCode.formFor", () => {
     const form = HexletCode.formFor(template, { method: "get" }, () => {});
 
     expect(form).toBe('<form action="#" method="get"></form>');
+  });
+
+  it("создаёт поля input и textarea", () => {
+    const form = HexletCode.formFor(template, { method: "post" }, (f) => {
+      f.input("name");
+      f.input("job", { as: "textarea" });
+    });
+
+    expect(form).toBe(readFixture("form-with-fields.html"));
+  });
+
+  it("добавляет дополнительные атрибуты полям", () => {
+    const form = HexletCode.formFor(template, {}, (f) => {
+      f.input("name", { class: "user-input" });
+      f.input("job");
+    });
+
+    expect(form).toBe(readFixture("form-with-attributes.html"));
+  });
+
+  it("использует значения textarea по умолчанию", () => {
+    const form = HexletCode.formFor(template, {}, (f) => {
+      f.input("job", { as: "textarea" });
+    });
+
+    expect(form).toBe(readFixture("form-with-textarea.html"));
+  });
+
+  it("позволяет переопределить значения textarea", () => {
+    const form = HexletCode.formFor(template, { url: "#" }, (f) => {
+      f.input("job", { as: "textarea", rows: 50, cols: 50 });
+    });
+
+    expect(form).toBe(readFixture("form-with-textarea-override.html"));
+  });
+
+  it("выбрасывает ошибку, если поля нет в шаблоне", () => {
+    expect(() =>
+      HexletCode.formFor(template, { url: "/users" }, (f) => {
+        f.input("name");
+        f.input("age");
+      }),
+    ).toThrow("Field 'age' does not exist in the template.");
   });
 });
