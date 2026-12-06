@@ -13,11 +13,10 @@
     "url": "git+https://github.com/Aleksundraaa/react-urfu-project-81.git"
   },
   "files": [
-    "dist"
+    "dist", "src"
   ],
-  "type": "module",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
   "scripts": {
     "build": "tsc",
     "lint": "oxlint src __tests__ && oxfmt --check src __tests__ vitest.config.ts",
